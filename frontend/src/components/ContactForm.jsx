@@ -62,7 +62,7 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-leaf border border-paper-edge bg-paper-bright p-8">
+      <div className="content-reveal rounded-leaf border border-paper-edge bg-paper-bright p-8">
         <h3 className="font-display text-h3 text-ink">Message sent.</h3>
         <p className="mt-3 text-body-lg text-ink-soft">
           Thanks for reaching out — we'll get back to you soon.

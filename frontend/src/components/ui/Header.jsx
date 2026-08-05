@@ -63,8 +63,21 @@ export default function Header() {
         </button>
       </Container>
 
-      {open && (
-        <nav className="border-t border-cloth-deep bg-cloth px-6 pb-6 pt-2 md:hidden" aria-label="Primary">
+      {/* Always rendered so the open/close state can actually transition —
+          a grid-template-rows collapse rather than mount/unmount, gated
+          off entirely under prefers-reduced-motion. inert removes the
+          closed menu's links from tab order and the accessibility tree
+          without needing display:none, which would kill the transition. */}
+      <div
+        className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none md:hidden ${
+          open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+        }`}
+      >
+        <nav
+          className="min-h-0 border-t border-cloth-deep bg-cloth px-6 pb-6 pt-2"
+          aria-label="Primary"
+          inert={!open}
+        >
           <ul className="flex flex-col">
             {NAV.map((item) => (
               <li key={item.to}>
@@ -90,7 +103,7 @@ export default function Header() {
             </Button>
           </div>
         </nav>
-      )}
+      </div>
     </header>
   )
 }

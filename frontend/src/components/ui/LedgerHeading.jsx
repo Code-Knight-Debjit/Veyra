@@ -6,7 +6,6 @@ export default function LedgerHeading({ children, className = '' }) {
   return (
     <div
       className={`ledger-grid gap-x-6 pb-3 pt-stack first:pt-0 md:pt-stack-lg ${className}`}
-      style={{ '--ledger-cols': 'var(--spacing-folio) 1fr' }}
     >
       <div aria-hidden="true" />
       <h3 className="font-caption text-small uppercase tracking-[0.1em] text-inkblue">

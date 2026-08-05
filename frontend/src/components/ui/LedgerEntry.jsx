@@ -4,7 +4,6 @@ export default function LedgerEntry({ folio, title, description, tags = [], clas
   return (
     <div
       className={`ledger-grid gap-x-6 border-b border-rule/60 py-stack-sm last:border-b-0 md:py-stack ${className}`}
-      style={{ '--ledger-cols': 'var(--spacing-folio) 1fr' }}
     >
       <div className="tabular pt-1 font-caption text-caption text-ink-mute">{folio}</div>
       <div>

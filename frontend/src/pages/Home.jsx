@@ -24,7 +24,7 @@ export default function Home() {
       <Section spacing="lg" ruled>
         <Container width="wide">
           <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div>
+            <div className="hero-reveal">
               <h1 className="font-display text-display text-ink">
                 Your business, thriving online.
               </h1>
@@ -35,7 +35,9 @@ export default function Home() {
               </p>
               <div className="mt-stack flex flex-wrap items-center gap-x-8 gap-y-4">
                 <div className="flex flex-wrap gap-4">
-                  <Button to="/book-call">Book a call</Button>
+                  <Button to="/book-call" className="hero-stamp">
+                    Book a call
+                  </Button>
                   <Button variant="secondary" to="/services">
                     See our services
                   </Button>
@@ -44,7 +46,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hidden lg:block">
+            <div className="hero-reveal-delay hidden lg:block">
               <Plate src="/plates/home-hero.jpg" alt="" caption="A business, kept running." />
             </div>
           </div>
