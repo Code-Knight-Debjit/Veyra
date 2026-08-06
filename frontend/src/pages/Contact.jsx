@@ -3,6 +3,7 @@ import Section from '../components/ui/Section.jsx'
 import Container from '../components/ui/Container.jsx'
 import Button from '../components/ui/Button.jsx'
 import Plate from '../components/ui/Plate.jsx'
+import PageBanner from '../components/ui/PageBanner.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 
 export default function Contact() {
@@ -14,16 +15,16 @@ export default function Contact() {
         path="/contact"
       />
 
-      <Section spacing="lg">
+      <PageBanner image="/plates/contact-banner.jpg">
         <Container>
-          <h1 className="max-w-[32rem] font-display text-display text-ink">
+          <h1 className="max-w-[32rem] font-display text-display text-gold-pale">
             Tell us what's going on.
           </h1>
-          <p className="mt-stack-sm max-w-[36rem] text-body-lg text-ink-soft">
+          <p className="mt-stack-sm max-w-[36rem] text-body-lg text-paper-bright/85">
             A few sentences about your business and what you need is plenty to start.
           </p>
         </Container>
-      </Section>
+      </PageBanner>
 
       <Section tone="leaf">
         <Container>

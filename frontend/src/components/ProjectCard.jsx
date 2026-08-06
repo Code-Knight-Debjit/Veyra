@@ -3,7 +3,7 @@ import Tag from './ui/Tag.jsx'
 
 export default function ProjectCard({ project }) {
   return (
-    <Link to={`/work/${project.slug}`} className="group block">
+    <Link to={`/work/${project.slug}`} viewTransition className="group block">
       <div className="overflow-hidden rounded-leaf border border-paper-edge bg-paper-bright">
         {project.cover_image && (
           <img

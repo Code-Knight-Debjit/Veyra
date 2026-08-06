@@ -303,6 +303,23 @@
   filter: sepia(0.15) saturate(0.85);
 }
 
+/* ==== Page banner photo ==================================================
+   A full-bleed hero background, distinct from a Plate (which is always a
+   framed inline image, never a backdrop). DESIGN.md bans gradient-to-
+   transparent overlays specifically for Plates; this device honors the same
+   spirit a different way — a flat, uniform multiply tint rather than a
+   gradient, consistent with the system's "Committed" colour strategy
+   instead of the lazy dark-gradient-behind-text agency-default hero. */
+
+.page-banner-photo {
+  filter: sepia(0.15) saturate(0.85);
+}
+
+.page-banner-tint {
+  background-color: var(--color-cloth-deep);
+  mix-blend-mode: multiply;
+}
+
 /* ==== Ledger grid ========================================================
    Column width comes from --ledger-folio (set on the ancestor .ruled-ledger
    and inherited here), the same variable the red column rule positions

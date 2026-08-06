@@ -96,16 +96,33 @@ space above a heading than below it.
 - **`EmptyState`** — a blank ruled leaf. See "Evidence" below.
 - **`Icon`** — authored SVG on a 24 grid at a single 1.75 stroke. No unicode or
   emoji stands in for an icon.
-- **`Header`** — cloth binding band; navigation is buff thumb-cut tabs that seat
-  flush and block gold when active. This is the one authored motion in the
-  chrome. Collapses to a menu below `md`.
+- **`Header`** — marbled binding band (the same combed texture as the page's
+  closing CTA, not the flat `cloth` fill). Navigation is buff rounded-top tabs
+  that lift on hover and block a gold rule beneath whichever tab matches the
+  current page. Collapses to a menu below `md`.
 - **`Footer`** — the back board: cloth, gold rule, blocked wordmark.
+- **`BookPage` / Services flip-book** — the services ledger as an actual book:
+  `react-pageflip` drives page-by-page turning (drag, swipe, or the prev/next
+  controls), covers in `tone-marbled`, the fourteen service pages in the
+  paper/ruled-sheet world with a folio number in the corner. This is the
+  literal embodiment of "turning book pages" — scoped to the one place a
+  fixed-size, paginated book viewer actually fits the content, rather than
+  forced onto whole-site route navigation where every page has a different
+  shape.
 - **Photograph plates** — real photography, framed like a leaf tipped into the
   book: `rounded-leaf`, `border-paper-edge`, `shadow-lift`, a light
   `sepia(0.15) saturate(0.85)` wash so the image sits inside the paper/ink
   palette rather than reading as a raw stock photo. No gradient-to-transparent
   overlays. Never placed on `marbled` — that tone stays the one drenched,
   photo-free moment per page.
+- **`PageBanner`** — a full-bleed photo hero, distinct from a Plate (always a
+  framed inline image, never a backdrop). Used on Services, Our Work, About,
+  Contact, and Book a Call — every page except Home, which keeps its own
+  FIRST VIEWPORT hero. The same `sepia(0.15) saturate(0.85)` wash as Plates,
+  plus a flat `cloth-deep` multiply tint — a uniform colour, not a gradient,
+  so it honours the spirit of the no-gradient-overlay rule without literally
+  being a Plate. Text on top switches to the on-cloth palette (`gold-pale`
+  headings, `paper-bright/85` body) via `data-surface="cloth"`.
 
 ## Rules this system holds itself to
 
@@ -122,7 +139,10 @@ space above a heading than below it.
    and `marbled` the ring switches to pale gold.
 5. **Outcome, not mechanism.** Internal software and AI are described by what
    they save the owner, never by the technology.
-6. Marbled endpaper appears at most once per page.
+6. Marbled endpaper appears at most once per page's **body content** — the
+   Header's binding band and the Services book's covers separately carry the
+   same combed texture as chrome/binding, and don't count against that limit
+   (confirmed by the user, 2026-08-06).
 
 ## Known state
 
@@ -130,8 +150,11 @@ Every route is built in this world: Home, Services, Work (incl. `WorkDetail` and
 `ProjectCard`), About, Contact, `NotFound`, and `BookCall`. Home's hero matches the
 direction contract's FIRST VIEWPORT block (ruled sheet, folio number, large
 tagline, gold-blocked primary action, framed photograph plate on wide
-viewports). Services renders its fourteen entries as one continuous `Ledger`
-(folios 01–14) rather than four separate lists. Each page's closing CTA is the
-one marbled moment on that page. Home, Services, About, Contact, and Work each
-carry one photograph plate; the pre-rebuild state is preserved on the
+viewports). Services renders its fourteen entries as an actual flip-book
+(`BookPage` + `react-pageflip`) rather than a static list — Home's own "Why
+VEYRA" ledger and the `Ledger`/`LedgerEntry` components remain the system's
+list device everywhere else. Each page's closing CTA is the one marbled
+moment on that page. Home, About, and Contact each carry one photograph
+plate; Services traded its plate for the flip-book itself as the page's one
+visual centerpiece. The pre-rebuild state is preserved on the
 `pre-rebuild-snapshot` branch.

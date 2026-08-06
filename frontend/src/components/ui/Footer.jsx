@@ -5,7 +5,7 @@ const YEAR = new Date().getFullYear()
 
 const SITEMAP = [
   { to: '/services', label: 'Services' },
-  { to: '/work', label: 'Work' },
+  { to: '/work', label: 'Our Work' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -21,7 +21,7 @@ export default function Footer() {
       <Container width="wide" className="py-12 md:py-16">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div>
-            <Link to="/" className="font-display text-h3 text-gold-pale">
+            <Link to="/" viewTransition className="font-display text-h3 text-gold-pale">
               VEYRA
             </Link>
             <p className="mt-3 max-w-sm text-body text-paper-bright/75">
@@ -53,7 +53,11 @@ function FooterCol({ title, links }) {
       <ul className="mt-3 flex flex-col gap-2">
         {links.map((link) => (
           <li key={link.to}>
-            <Link to={link.to} className="text-body text-paper-bright/80 hover:text-gold-pale">
+            <Link
+              to={link.to}
+              viewTransition
+              className="text-body text-paper-bright/80 hover:text-gold-pale"
+            >
               {link.label}
             </Link>
           </li>

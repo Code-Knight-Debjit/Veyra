@@ -6,6 +6,7 @@ import Plate from '../components/ui/Plate.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import Ledger from '../components/ui/Ledger.jsx'
 import LedgerEntry from '../components/ui/LedgerEntry.jsx'
+import PageBanner from '../components/ui/PageBanner.jsx'
 
 const HOW_WE_WORK = [
   {
@@ -39,13 +40,13 @@ export default function About() {
         path="/about"
       />
 
-      <Section spacing="lg">
+      <PageBanner image="/plates/about-banner.jpg">
         <Container>
-          <h1 className="max-w-[32rem] font-display text-display text-ink">
+          <h1 className="max-w-[32rem] font-display text-display text-gold-pale">
             One team, handling all of it.
           </h1>
         </Container>
-      </Section>
+      </PageBanner>
 
       <Section tone="leaf">
         <Container>

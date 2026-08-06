@@ -3,6 +3,7 @@ import Cal, { getCalApi } from '@calcom/embed-react'
 import Seo from '../lib/seo.jsx'
 import Section from '../components/ui/Section.jsx'
 import Container from '../components/ui/Container.jsx'
+import PageBanner from '../components/ui/PageBanner.jsx'
 
 const CAL_LINK = 'code-knight-debjit/project-discovery-call'
 
@@ -27,16 +28,16 @@ export default function BookCall() {
         path="/book-call"
       />
 
-      <Section spacing="sm">
+      <PageBanner image="/plates/bookcall-banner.jpg" spacing="sm">
         <Container width="wide">
-          <h1 className="max-w-[32rem] font-display text-h1 text-ink">
+          <h1 className="max-w-[32rem] font-display text-h1 text-gold-pale">
             Let's find the right starting point.
           </h1>
-          <p className="mt-stack-sm max-w-[36rem] text-body-lg text-ink-soft">
+          <p className="mt-stack-sm max-w-[36rem] text-body-lg text-paper-bright/85">
             Pick a time that works for you. Thirty minutes, no obligation.
           </p>
         </Container>
-      </Section>
+      </PageBanner>
 
       <Section spacing="sm" tone="leaf">
         <Container width="wide">

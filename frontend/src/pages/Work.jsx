@@ -5,6 +5,7 @@ import Container from '../components/ui/Container.jsx'
 import EmptyState from '../components/ui/EmptyState.jsx'
 import Button from '../components/ui/Button.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
+import PageBanner from '../components/ui/PageBanner.jsx'
 import { getProjects } from '../lib/api.js'
 
 export default function Work() {
@@ -34,11 +35,11 @@ export default function Work() {
         path="/work"
       />
 
-      <Section spacing="lg">
+      <PageBanner image="/plates/work-banner.jpg">
         <Container>
-          <h1 className="font-display text-display text-ink">What we've built.</h1>
+          <h1 className="font-display text-display text-gold-pale">What we've built.</h1>
         </Container>
-      </Section>
+      </PageBanner>
 
       <Section tone="leaf">
         <Container>
