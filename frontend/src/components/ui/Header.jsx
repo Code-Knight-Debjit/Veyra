@@ -53,7 +53,12 @@ export default function Header() {
           VEYRA
         </Link>
 
-        <nav className="hidden items-end gap-3 md:flex" aria-label="Primary">
+        {/* self-end + -mb-4 cancels the Container's own bottom padding just
+            for this element, so the tabs' bottom edge lands flush with the
+            header's actual bottom edge — like folder tabs anchored to the
+            bottom of the binder — while the wordmark and button on either
+            side stay vertically centered as before. */}
+        <nav className="hidden items-end gap-3 self-end md:-mb-4 md:flex" aria-label="Primary">
           {NAV.map((item) => (
             <NavTab key={item.to} to={item.to} label={item.label} end={item.to === '/'} />
           ))}
