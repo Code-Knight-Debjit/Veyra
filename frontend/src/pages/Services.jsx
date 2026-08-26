@@ -60,12 +60,12 @@ export default function Services() {
         </Container>
       </PageBanner>
 
-      {/* ---- Book one: the ready-made blueprints ---- */}
+      {/* ---- Book one: the ready-made combo packs ---- */}
       <Section tone="leaf">
         <Container className="flex flex-col items-center">
           <div className="max-w-[38rem] text-center">
             <Tag>Start here</Tag>
-            <h2 className="mt-3 font-display text-h2 text-ink">Pick a blueprint.</h2>
+            <h2 className="mt-3 font-display text-h2 text-ink">Pick a combo pack.</h2>
             <p className="mt-2 text-body-lg text-ink-soft">
               Four ready-made combinations of our services, bundled at a lower price than
               booking them one by one.
@@ -91,9 +91,9 @@ export default function Services() {
                 <p className="font-caption text-caption uppercase tracking-[0.2em] text-gold">
                   VEYRA
                 </p>
-                <h2 className="mt-4 font-display text-h2 text-gold-pale">Blueprints</h2>
+                <h2 className="mt-4 font-display text-h2 text-gold-pale">Combo Packs</h2>
                 <p className="mt-4 text-body text-paper-bright/80">
-                  Four ready-made bundles, one book.
+                  Four ready-made bundles.
                 </p>
               </div>
             </BookPage>
@@ -101,7 +101,7 @@ export default function Services() {
             {BLUEPRINTS.map((blueprint, i) => (
               <BookPage key={blueprint.title}>
                 <div className="flex-1 overflow-y-auto overscroll-contain">
-                  <Tag>Blueprint</Tag>
+                  <Tag>Combo Pack</Tag>
                   <h3 className="mt-1.5 font-display text-h4 text-ink sm:mt-3">{blueprint.title}</h3>
                   <p className="mt-1 text-caption text-ink-soft sm:mt-2 sm:text-small">
                     {blueprint.audience}
@@ -125,7 +125,7 @@ export default function Services() {
                     <p className="tabular mt-0.5 text-caption text-ink-mute sm:mt-2 sm:text-small">
                       <span className="line-through">{blueprint.setup.listPrice}</span>{' '}
                       <span className="font-semibold text-inkblue">
-                        Blueprint price: {blueprint.setup.price}
+                        Combo Pack price: {blueprint.setup.price}
                       </span>
                     </p>
                   </div>
@@ -148,7 +148,7 @@ export default function Services() {
                     <p className="tabular mt-0.5 text-caption text-ink-mute sm:mt-2 sm:text-small">
                       <span className="line-through">{blueprint.monthly.listPrice}</span>{' '}
                       <span className="font-semibold text-inkblue">
-                        Blueprint price: {blueprint.monthly.price}
+                        Combo Pack price: {blueprint.monthly.price}
                       </span>
                       {blueprint.monthly.note ? ` (${blueprint.monthly.note})` : ''}
                     </p>
@@ -207,7 +207,7 @@ export default function Services() {
                 </p>
                 <h2 className="mt-4 font-display text-h2 text-gold-pale">Services</h2>
                 <p className="mt-4 text-body text-paper-bright/80">
-                  Fourteen entries, one book.
+                  All our Services.
                 </p>
               </div>
             </BookPage>
