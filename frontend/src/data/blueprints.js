@@ -1,5 +1,5 @@
 // Ready-made service bundles — fixed brand copy from CLAUDE.md's companion
-// content doc. Each combo pack groups several à la carte services (see
+// content doc. Each combo pack groups several services (see
 // services.js) at a bundled price, for the owner who'd rather pick a
 // package than assemble one line by line.
 export const BLUEPRINTS = [

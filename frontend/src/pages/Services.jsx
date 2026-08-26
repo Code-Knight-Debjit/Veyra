@@ -178,7 +178,7 @@ export default function Services() {
       <Section tone="leaf">
         <Container className="flex flex-col items-center">
           <div className="max-w-[38rem] text-center">
-            <Tag>Or à la carte</Tag>
+            <Tag>Or a Particular Service</Tag>
             <h2 className="mt-3 font-display text-h2 text-ink">Browse every service.</h2>
             <p className="mt-2 text-body-lg text-ink-soft">
               Fourteen entries, booked one at a time or mixed and matched however your business
