@@ -1,10 +1,10 @@
 // Ready-made service bundles — fixed brand copy from CLAUDE.md's companion
-// content doc. Each blueprint groups several à la carte services (see
+// content doc. Each combo pack groups several à la carte services (see
 // services.js) at a bundled price, for the owner who'd rather pick a
 // package than assemble one line by line.
 export const BLUEPRINTS = [
   {
-    title: 'Full Growth Partner Blueprint',
+    title: 'Full Growth Partner Combo Pack',
     audience: 'For any business that wants one team handling all of it, start to finish.',
     setup: {
       items: ['Website Development (Custom or E-commerce)', 'UI/UX Design', 'Branding & Creative Design'],
@@ -25,7 +25,7 @@ export const BLUEPRINTS = [
     },
   },
   {
-    title: 'E-commerce Brand Blueprint',
+    title: 'E-commerce Brand Combo Pack',
     audience:
       'For online stores — fashion, D2C, herbal/wellness products, anything selling directly to customers online.',
     setup: {
@@ -50,7 +50,7 @@ export const BLUEPRINTS = [
     },
   },
   {
-    title: 'Local Business Blueprint',
+    title: 'Local Business Combo Pack',
     audience: 'For shops, clinics, salons, restaurants — businesses that need customers to find and visit or call them.',
     setup: {
       items: ['Custom Business Website Development'],
@@ -71,7 +71,7 @@ export const BLUEPRINTS = [
     },
   },
   {
-    title: 'Personal Brand Blueprint',
+    title: 'Personal Brand Combo Pack',
     audience: 'For coaches, consultants, and creators building a following and reputation online.',
     setup: {
       items: ['Custom Business Website Development', 'Branding & Creative Design'],
