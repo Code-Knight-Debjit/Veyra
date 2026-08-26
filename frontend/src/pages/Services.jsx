@@ -12,8 +12,35 @@ import { ALL_SERVICES } from '../data/services.js'
 import { BLUEPRINTS } from '../data/blueprints.js'
 import { playPageFlipSound } from '../lib/pageFlipSound.js'
 
+function BookNav({ book }) {
+  return (
+    <div className="mt-stack flex items-center gap-6">
+      <button
+        type="button"
+        aria-label="Previous page"
+        onClick={() => book.current?.pageFlip().flipPrev()}
+        className="text-ink-soft transition-colors hover:text-inkblue"
+      >
+        <Icon name="arrowRight" className="h-6 w-6 rotate-180" />
+      </button>
+      <p className="font-caption text-small uppercase tracking-[0.06em] text-ink-mute">
+        Turn the pages, or swipe
+      </p>
+      <button
+        type="button"
+        aria-label="Next page"
+        onClick={() => book.current?.pageFlip().flipNext()}
+        className="text-ink-soft transition-colors hover:text-inkblue"
+      >
+        <Icon name="arrowRight" className="h-6 w-6" />
+      </button>
+    </div>
+  )
+}
+
 export default function Services() {
-  const book = useRef(null)
+  const blueprintBook = useRef(null)
+  const servicesBook = useRef(null)
 
   return (
     <>
@@ -33,11 +60,20 @@ export default function Services() {
         </Container>
       </PageBanner>
 
-      {/* ---- The services ledger, as an actual book you turn pages of ---- */}
+      {/* ---- Book one: the ready-made blueprints ---- */}
       <Section tone="leaf">
         <Container className="flex flex-col items-center">
+          <div className="max-w-[38rem] text-center">
+            <Tag>Start here</Tag>
+            <h2 className="mt-3 font-display text-h2 text-ink">Pick a blueprint.</h2>
+            <p className="mt-2 text-body-lg text-ink-soft">
+              Four ready-made combinations of our services, bundled at a lower price than
+              booking them one by one.
+            </p>
+          </div>
+
           <HTMLFlipBook
-            ref={book}
+            ref={blueprintBook}
             width={380}
             height={520}
             size="stretch"
@@ -47,7 +83,7 @@ export default function Services() {
             maxHeight={657}
             showCover
             maxShadowOpacity={0.4}
-            className="shadow-lift"
+            className="mt-stack shadow-lift"
             onFlip={playPageFlipSound}
           >
             <BookPage tone="cloth">
@@ -55,53 +91,9 @@ export default function Services() {
                 <p className="font-caption text-caption uppercase tracking-[0.2em] text-gold">
                   VEYRA
                 </p>
-                <h2 className="mt-4 font-display text-h2 text-gold-pale">Services</h2>
+                <h2 className="mt-4 font-display text-h2 text-gold-pale">Blueprints</h2>
                 <p className="mt-4 text-body text-paper-bright/80">
-                  Fourteen entries and four bundles, one book.
-                </p>
-              </div>
-            </BookPage>
-
-            {ALL_SERVICES.map((service, i) => (
-              <BookPage key={service.title}>
-                <div className="flex-1 overflow-y-auto overscroll-contain">
-                  <Tag>{service.category}</Tag>
-                  <h3 className="mt-2 font-display text-h4 text-ink sm:mt-3">{service.title}</h3>
-                  <p className="mt-1.5 text-caption text-ink-soft sm:mt-2.5 sm:text-body">
-                    {service.description}
-                  </p>
-                  <p className="tabular mt-2 inline-block border border-inkblue/30 px-2 py-0.5 font-caption text-caption uppercase tracking-[0.04em] text-inkblue sm:mt-4 sm:px-2.5 sm:py-1 sm:text-small">
-                    {service.price}
-                  </p>
-                  <ul className="mt-2.5 space-y-1 border-t border-paper-edge pt-2.5 sm:mt-5 sm:space-y-2.5 sm:pt-5">
-                    {service.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-1.5 text-caption text-ink-soft sm:gap-2.5 sm:text-small"
-                      >
-                        <Icon name="check" className="mt-0.5 h-3 w-3 shrink-0 text-inkblue sm:h-4 sm:w-4" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <p className="tabular text-right font-caption text-caption text-ink-mute">
-                  {String(i + 1).padStart(2, '0')}
-                </p>
-              </BookPage>
-            ))}
-
-            <BookPage tone="cloth">
-              <div className="flex h-full flex-col items-center justify-center text-center">
-                <p className="font-caption text-caption uppercase tracking-[0.2em] text-gold">
-                  Bundles
-                </p>
-                <h2 className="mt-4 font-display text-h3 text-gold-pale">
-                  Or skip ahead, pick a blueprint.
-                </h2>
-                <p className="mt-3 text-body text-paper-bright/80">
-                  Four ready-made combinations of the services above, bundled at a lower price
-                  than booking them one by one.
+                  Four ready-made bundles, one book.
                 </p>
               </div>
             </BookPage>
@@ -163,7 +155,88 @@ export default function Services() {
                   </div>
                 </div>
                 <p className="tabular text-right font-caption text-caption text-ink-mute">
-                  {String(ALL_SERVICES.length + i + 1).padStart(2, '0')}
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+              </BookPage>
+            ))}
+
+            <BookPage tone="cloth">
+              <div className="flex h-full flex-col items-center justify-center text-center">
+                <h2 className="font-display text-h3 text-gold-pale">That's the bundles.</h2>
+                <p className="mt-3 text-body text-paper-bright/80">
+                  Prefer to build your own? The full service list is below.
+                </p>
+              </div>
+            </BookPage>
+          </HTMLFlipBook>
+
+          <BookNav book={blueprintBook} />
+        </Container>
+      </Section>
+
+      {/* ---- Book two: the full service list ---- */}
+      <Section tone="leaf">
+        <Container className="flex flex-col items-center">
+          <div className="max-w-[38rem] text-center">
+            <Tag>Or à la carte</Tag>
+            <h2 className="mt-3 font-display text-h2 text-ink">Browse every service.</h2>
+            <p className="mt-2 text-body-lg text-ink-soft">
+              Fourteen entries, booked one at a time or mixed and matched however your business
+              needs.
+            </p>
+          </div>
+
+          <HTMLFlipBook
+            ref={servicesBook}
+            width={380}
+            height={520}
+            size="stretch"
+            minWidth={280}
+            maxWidth={480}
+            minHeight={384}
+            maxHeight={657}
+            showCover
+            maxShadowOpacity={0.4}
+            className="mt-stack shadow-lift"
+            onFlip={playPageFlipSound}
+          >
+            <BookPage tone="cloth">
+              <div className="flex h-full flex-col items-center justify-center text-center">
+                <p className="font-caption text-caption uppercase tracking-[0.2em] text-gold">
+                  VEYRA
+                </p>
+                <h2 className="mt-4 font-display text-h2 text-gold-pale">Services</h2>
+                <p className="mt-4 text-body text-paper-bright/80">
+                  Fourteen entries, one book.
+                </p>
+              </div>
+            </BookPage>
+
+            {ALL_SERVICES.map((service, i) => (
+              <BookPage key={service.title}>
+                <div className="flex-1 overflow-y-auto overscroll-contain">
+                  <Tag>{service.category}</Tag>
+                  <h3 className="mt-2 font-display text-h4 text-ink sm:mt-3">{service.title}</h3>
+                  <p className="mt-1.5 text-caption text-ink-soft sm:mt-2.5 sm:text-body">
+                    {service.description}
+                  </p>
+                  <p className="tabular mt-2 inline-block border border-inkblue/30 px-2 py-0.5 font-caption text-caption uppercase tracking-[0.04em] text-inkblue sm:mt-4 sm:px-2.5 sm:py-1 sm:text-small">
+                    {service.price}
+                  </p>
+                  <ul className="mt-2.5 space-y-1 border-t border-paper-edge pt-2.5 sm:mt-5 sm:space-y-2.5 sm:pt-5">
+                    {service.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-1.5 text-caption text-ink-soft sm:gap-2.5 sm:text-small"
+                      >
+                        <Icon name="check" className="mt-0.5 h-3 w-3 shrink-0 text-inkblue sm:h-4 sm:w-4" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="tabular text-right font-caption text-caption text-ink-mute">
+                  {String(i + 1).padStart(2, '0')}
                 </p>
               </BookPage>
             ))}
@@ -178,27 +251,7 @@ export default function Services() {
             </BookPage>
           </HTMLFlipBook>
 
-          <div className="mt-stack flex items-center gap-6">
-            <button
-              type="button"
-              aria-label="Previous page"
-              onClick={() => book.current?.pageFlip().flipPrev()}
-              className="text-ink-soft transition-colors hover:text-inkblue"
-            >
-              <Icon name="arrowRight" className="h-6 w-6 rotate-180" />
-            </button>
-            <p className="font-caption text-small uppercase tracking-[0.06em] text-ink-mute">
-              Turn the pages, or swipe
-            </p>
-            <button
-              type="button"
-              aria-label="Next page"
-              onClick={() => book.current?.pageFlip().flipNext()}
-              className="text-ink-soft transition-colors hover:text-inkblue"
-            >
-              <Icon name="arrowRight" className="h-6 w-6" />
-            </button>
-          </div>
+          <BookNav book={servicesBook} />
         </Container>
       </Section>
 
